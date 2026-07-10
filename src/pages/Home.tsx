@@ -90,6 +90,9 @@ export function Home() {
               <Link to="/gallery">View Photo Gallery</Link>
             </Button>
           </div>
+          <p className="mt-4 text-sm text-muted-foreground">
+            We use Brightwheel for all registration purposes.
+          </p>
         </div>
       </div>
       <Reviews />

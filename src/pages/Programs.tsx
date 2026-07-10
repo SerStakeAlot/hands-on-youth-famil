@@ -182,6 +182,9 @@ export function Programs() {
                 </Link>
               </Button>
             </div>
+            <p className="text-sm text-muted-foreground">
+              We use Brightwheel for all registration purposes.
+            </p>
           </CardContent>
         </Card>
 
