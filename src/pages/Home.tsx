@@ -1,7 +1,10 @@
 import { Button } from '@/components/ui/button'
 import { Link } from 'react-router-dom'
-import { BookOpen, PuzzlePiece, ForkKnife, Users } from '@phosphor-icons/react'
+import { BookOpen, PuzzlePiece, ForkKnife, Users, ArrowSquareOut } from '@phosphor-icons/react'
 import { Reviews } from '@/components/Reviews'
+
+const ENROLL_URL =
+  'https://schools.mybrightwheel.com/sign-in?redirect_path=/admissions/packet/acdceb84-8826-41e0-a240-298cddc2978e/fill?school_id=32537d74-74ff-4707-8e81-cae85182cdc0'
 
 const afterschoolHighlights = [
   { icon: BookOpen, label: 'Tutoring' },
@@ -74,6 +77,12 @@ export function Home() {
             ))}
           </div>
           <div className="mt-6 flex flex-wrap gap-3 justify-center sm:justify-start">
+            <Button className="bg-accent hover:bg-accent/90" asChild>
+              <a href={ENROLL_URL} target="_blank" rel="noopener noreferrer">
+                Enroll Now
+                <ArrowSquareOut className="ml-2" size={18} weight="bold" />
+              </a>
+            </Button>
             <Button variant="outline" asChild>
               <Link to="/programs">See program details</Link>
             </Button>

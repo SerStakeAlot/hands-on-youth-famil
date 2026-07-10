@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import { ChatsCircle, BookOpen, PuzzlePiece, ForkKnife, Users, Images, Sun, MapPin } from '@phosphor-icons/react'
+import { ChatsCircle, BookOpen, PuzzlePiece, ForkKnife, Users, Images, Sun, MapPin, ArrowSquareOut } from '@phosphor-icons/react'
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
+
+const ENROLL_URL =
+  'https://schools.mybrightwheel.com/sign-in?redirect_path=/admissions/packet/acdceb84-8826-41e0-a240-298cddc2978e/fill?school_id=32537d74-74ff-4707-8e81-cae85182cdc0'
 
 const afterschoolOfferings = [
   {
@@ -165,7 +168,13 @@ export function Programs() {
                 </div>
               ))}
             </div>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-3">
+              <Button asChild className="bg-accent hover:bg-accent/90">
+                <a href={ENROLL_URL} target="_blank" rel="noopener noreferrer">
+                  Enroll Now
+                  <ArrowSquareOut className="ml-2" size={18} weight="bold" />
+                </a>
+              </Button>
               <Button asChild variant="outline">
                 <Link to="/gallery">
                   <Images className="mr-2" size={18} weight="duotone" />
