@@ -4,7 +4,7 @@ import { BookOpen, PuzzlePiece, ForkKnife, Users, ArrowSquareOut } from '@phosph
 import { Reviews } from '@/components/Reviews'
 
 const ENROLL_URL =
-  'https://schools.mybrightwheel.com/sign-in?redirect_path=/admissions/packet/acdceb84-8826-41e0-a240-298cddc2978e/fill?school_id=32537d74-74ff-4707-8e81-cae85182cdc0'
+  'https://schools.mybrightwheel.com/admissions/packet/03c63a2a-1f7f-479e-ad5a-c24ab5a51b5b/fill?school_id=32537d74-74ff-4707-8e81-cae85182cdc0'
 
 const afterschoolHighlights = [
   { icon: BookOpen, label: 'Tutoring' },
