@@ -359,6 +359,7 @@ export function Sketchbook() {
       shoveLoupe(dir)
       const from = idx
       turn = { dir, from, to: dir === 'next' ? (from + 1) % M : (from - 1 + M) % M, t: t || 0 }
+      warmAround(turn.to)
       paint()
     }
     function commit() {
@@ -603,17 +604,27 @@ export function Sketchbook() {
     }
 
     /* ----------------------------------------------------- boot */
+    /* decode only a handful of pages around the current one; decoding
+       every photo at once exhausts memory on mobile Safari */
+    const warmed = new Set<number>()
+    function warm(i: number) {
+      const n = ((i % M) + M) % M
+      if (warmed.has(n)) return Promise.resolve()
+      warmed.add(n)
+      const im = new Image()
+      im.src = PAGES[n].url
+      return im.decode
+        ? im.decode().catch(() => {})
+        : new Promise<void>((r) => (im.onload = im.onerror = () => r()))
+    }
+    function warmAround(i: number) {
+      for (let d = -1; d <= 2; d++) warm(i + d)
+    }
     let introTimer = 0
     ;(async function boot() {
       paint()
       applyView()
-      await Promise.all(
-        PAGES.map((p) => {
-          const im = new Image()
-          im.src = p.url
-          return im.decode ? im.decode().catch(() => {}) : new Promise((r) => (im.onload = im.onerror = r as () => void))
-        }),
-      )
+      await Promise.all([warm(idx), warm(idx + 1), warm(idx - 1)])
       if (disposed) return
       syncZoom()
       restLoupe()
