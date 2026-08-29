@@ -38,6 +38,7 @@ export function Sketchbook() {
     const leftBtn = $<HTMLButtonElement>('.sb-arrow.left')
     const rightBtn = $<HTMLButtonElement>('.sb-arrow.right')
     const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const COARSE = matchMedia('(max-width: 640px), (pointer: coarse)').matches
 
     const M = PAGES.length
     let disposed = false
@@ -410,7 +411,7 @@ export function Sketchbook() {
 
     /* -------------------------------------------- loupe + controls */
     const MAG = 2.3
-    let loupeOn = true
+    let loupeOn = !COARSE
     let lx: number | null = null
     let ly = 0
     let lgrab: { cx: number; cy: number; lx0: number; ly0: number } | null = null
@@ -431,6 +432,7 @@ export function Sketchbook() {
     }
     /* mirror whatever the book shows into the magnified copy */
     function syncZoomLayer() {
+      if (COARSE) return
       zoomInner.textContent = ''
       for (const c of Array.from(book.children)) {
         if (c.classList.contains('sb-zone')) continue
@@ -541,7 +543,7 @@ export function Sketchbook() {
     const onResize = () => {
       layout()
       lx = null
-      restLoupe()
+      if (!COARSE) restLoupe()
     }
     addEventListener('resize', onResize)
 
@@ -586,8 +588,7 @@ export function Sketchbook() {
       })
     }
     function startIntro() {
-      const coarse = matchMedia('(max-width: 640px), (pointer: coarse)').matches
-      if (coarse || REDUCED) {
+      if (COARSE || REDUCED) {
         paint()
         return
       }
@@ -627,7 +628,8 @@ export function Sketchbook() {
       await Promise.all([warm(idx), warm(idx + 1), warm(idx - 1)])
       if (disposed) return
       syncZoom()
-      restLoupe()
+      if (COARSE) hint.textContent = 'Drag the page to turn'
+      else restLoupe()
       introTimer = window.setTimeout(startIntro, 220)
     })()
 

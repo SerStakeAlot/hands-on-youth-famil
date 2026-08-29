@@ -311,3 +311,7 @@
   .sbk .sb-3d { max-width: none; }
   .sbk .sb-hint { font-size: 9.5px; letter-spacing: .1em; padding: 0 16px; text-align: center; }
 }
+/* no magnifier on touch devices */
+@media (max-width: 640px), (pointer: coarse) {
+  .sbk .loupe, .sbk .zoomwrap, .sbk .tool-loupe, .sbk .tool-sep { display: none !important; }
+}
