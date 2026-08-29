@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button'
 import { Link } from 'react-router-dom'
 import { BookOpen, PuzzlePiece, ForkKnife, Users, ArrowSquareOut } from '@phosphor-icons/react'
 import { Reviews } from '@/components/Reviews'
+import { Gallery } from './Gallery'
 
 const ENROLL_URL =
   'https://schools.mybrightwheel.com/admissions/packet/03c63a2a-1f7f-479e-ad5a-c24ab5a51b5b/fill?school_id=32537d74-74ff-4707-8e81-cae85182cdc0'
@@ -22,8 +23,11 @@ const ownerPortraitUrl = Object.values(ownerPortraitFiles)[0]
 
 export function Home() {
   return (
-    <section className="py-14 sm:py-20 px-4">
-      <div className="mx-auto max-w-5xl space-y-6 text-center">
+    <section className="relative py-14 sm:py-20 px-4">
+      <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+        <Gallery style={{ height: '100%', minHeight: '100%' }} opacity={0.35} />
+      </div>
+      <div className="relative z-10 mx-auto max-w-5xl space-y-6 text-center">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight">
           <span className="text-primary block font-hero-script">Hands On Youth & Family</span>
           <span className="text-secondary block font-hero-script">Project Inc.</span>
@@ -95,7 +99,9 @@ export function Home() {
           </p>
         </div>
       </div>
-      <Reviews />
+      <div className="relative z-10">
+        <Reviews />
+      </div>
     </section>
   )
 }

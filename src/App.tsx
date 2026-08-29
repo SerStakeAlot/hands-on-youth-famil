@@ -3,7 +3,7 @@ import { BrowserRouter, NavLink, Route, Routes, Link, useLocation, useNavigate, 
 import hoyfLogo from './assets/hands-on-youth-logo.jpeg'
 import { About } from './pages/About'
 import { Contact } from './pages/Contact'
-import { Gallery } from './pages/Gallery'
+import { Sketchbook } from './pages/Sketchbook'
 import { Home } from './pages/Home'
 import { Programs } from './pages/Programs'
 import { Recommendations } from './pages/Recommendations'
@@ -12,6 +12,7 @@ const navItems = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/programs', label: 'Programs' },
+  { to: '/gallery', label: 'Gallery' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -115,7 +116,7 @@ function AppShell() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/programs" element={<Programs />} />
-          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/gallery" element={<Sketchbook />} />
           <Route path="/recommendations" element={<Recommendations />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />

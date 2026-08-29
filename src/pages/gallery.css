@@ -1,0 +1,14 @@
+.threeui-background.gallery {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 81px);
+  min-height: 480px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.gallery__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
