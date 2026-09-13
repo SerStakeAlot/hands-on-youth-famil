@@ -14,13 +14,6 @@ const afterschoolHighlights = [
   { icon: Users, label: 'Family Engagement' },
 ]
 
-const ownerPortraitFiles = import.meta.glob('../assets/owner/*.{png,jpg,jpeg,webp,svg}', {
-  eager: true,
-  import: 'default',
-}) as Record<string, string>
-
-const ownerPortraitUrl = Object.values(ownerPortraitFiles)[0]
-
 export function Home() {
   return (
     <section className="relative py-14 sm:py-20 px-4">
@@ -33,15 +26,6 @@ export function Home() {
           <span className="text-secondary block font-hero-script">Project Inc.</span>
         </h1>
         <div className="relative overflow-hidden rounded-[2.5rem] border border-border/60 bg-background shadow-2xl">
-          {ownerPortraitUrl && (
-            <div className="absolute inset-0">
-              <div
-                className="absolute inset-0 scale-105 bg-cover bg-center"
-                style={{ backgroundImage: `url(${ownerPortraitUrl})`, backgroundPosition: '55% 30%' }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/85 to-background" />
-            </div>
-          )}
           <div className="relative z-10 px-6 py-10 sm:px-10">
             <p className="text-base sm:text-lg text-muted-foreground mb-8 sm:mb-10 leading-relaxed">
               Educating families and bridging gaps with young children&apos;s social, emotional, and educational development
@@ -56,13 +40,6 @@ export function Home() {
               </Button>
             </div>
           </div>
-          {!ownerPortraitUrl && (
-            <div className="relative z-10 border-t border-border/60 bg-card/70 px-6 py-6 text-center text-sm text-muted-foreground">
-              Drop a transparent cut-out into
-              <code className="mx-1 rounded bg-background/80 px-1 py-0.5 text-xs">src/assets/owner</code>
-              to see it bloom in the background of this hero section.
-            </div>
-          )}
         </div>
         <div className="mt-12 rounded-3xl border border-border/60 bg-card/70 px-6 py-8 sm:px-10 sm:py-10 text-left shadow-sm">
           <div className="text-center sm:text-left mb-6">
