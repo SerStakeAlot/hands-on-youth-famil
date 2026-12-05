@@ -1,8 +1,13 @@
+import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Link } from 'react-router-dom'
-import { BookOpen, PuzzlePiece, ForkKnife, Users, ArrowSquareOut } from '@phosphor-icons/react'
+import { BookOpen, PuzzlePiece, ForkKnife, Users, ArrowSquareOut, PlayCircle } from '@phosphor-icons/react'
+import { IntroVideoDialog } from '@/components/IntroVideoDialog'
 import { Reviews } from '@/components/Reviews'
 import { Gallery } from './Gallery'
+
+// Auto-open the intro once per site visit, not every time the visitor navigates back to Home.
+let introShownThisVisit = false
 
 const ENROLL_URL =
   'https://schools.mybrightwheel.com/admissions/packet/03c63a2a-1f7f-479e-ad5a-c24ab5a51b5b/fill?school_id=32537d74-74ff-4707-8e81-cae85182cdc0'
@@ -15,8 +20,15 @@ const afterschoolHighlights = [
 ]
 
 export function Home() {
+  const [introOpen, setIntroOpen] = useState(!introShownThisVisit)
+
+  useEffect(() => {
+    introShownThisVisit = true
+  }, [])
+
   return (
     <section className="relative py-14 sm:py-20 px-4">
+      <IntroVideoDialog open={introOpen} onOpenChange={setIntroOpen} />
       <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
         <Gallery style={{ height: '100%', minHeight: '100%' }} opacity={0.35} />
       </div>
@@ -37,6 +49,10 @@ export function Home() {
               </Button>
               <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
                 <Link to="/about">Learn More</Link>
+              </Button>
+              <Button size="lg" variant="outline" className="w-full sm:w-auto" onClick={() => setIntroOpen(true)}>
+                <PlayCircle size={20} weight="fill" />
+                Watch Intro Video
               </Button>
             </div>
           </div>

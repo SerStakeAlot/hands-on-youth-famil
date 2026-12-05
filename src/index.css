@@ -87,4 +87,38 @@
     font-family: var(--font-hero-display);
     letter-spacing: 0.08em;
   }
+
+  @keyframes intro-title-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes intro-title-wave {
+    0%, 14%, 100% {
+      color: inherit;
+      translate: 0 0;
+    }
+    7% {
+      color: var(--accent);
+      translate: 0 -0.12em;
+    }
+  }
+  .intro-title-word {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .intro-title-word {
+      animation:
+        intro-title-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+        intro-title-wave 5s ease-in-out infinite;
+      animation-delay:
+        calc(var(--word-index, 0) * 90ms + 150ms),
+        calc(var(--word-index, 0) * 100ms + 1.8s);
+    }
+  }
 }
