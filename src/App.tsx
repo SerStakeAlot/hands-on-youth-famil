@@ -41,6 +41,12 @@ function AppShell() {
   const mobileValue = getRelativePath(location.pathname) || '/'
 
   useEffect(() => {
+    window.scrollTo(0, 0)
+    const title = navItems.find(item => item.to === mobileValue)?.label ?? 'Recommendations'
+    document.title = `${title} | Hands On Youth & Family Project Inc.`
+  }, [mobileValue])
+
+  useEffect(() => {
     const absoluteLogoUrl = new URL(hoyfLogo, window.location.origin).href
     const ensureMeta = (attributes: { property?: string; name?: string }, content: string) => {
       const key = attributes.property ? 'property' : 'name'
@@ -73,14 +79,14 @@ function AppShell() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-3">
+        <div className="container mx-auto px-3 sm:px-4 py-2 sm:py-4 flex gap-2 justify-between items-center">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3">
             <img
               src={hoyfLogo}
               alt="Hands On Youth & Family Project Inc. logo"
-              className="h-12 w-12 rounded-md object-cover border border-border shadow-sm"
+              className="size-9 sm:size-12 shrink-0 rounded-md object-cover border border-border shadow-sm"
             />
-            <span className="font-semibold text-xl">Hands On Youth & Family Project Inc.</span>
+            <span className="font-semibold text-sm leading-tight sm:text-xl">Hands On Youth & Family Project Inc.</span>
           </Link>
           <div className="hidden md:flex gap-6">
             {navItems.map((item) => (
@@ -97,11 +103,12 @@ function AppShell() {
           </div>
           <div className="md:hidden">
             <select
-              className="bg-transparent border border-border rounded-md px-3 py-2 text-sm"
+              className="bg-background border border-border rounded-md px-2 min-h-11 text-base max-w-28"
               aria-label="Navigate to page"
               onChange={(event) => navigate(event.target.value)}
               value={mobileValue}
             >
+              {mobileValue === '/recommendations' && <option value={mobileValue}>Recommendations</option>}
               {navItems.map((item) => (
                 <option key={item.to} value={item.to}>
                   {item.label}

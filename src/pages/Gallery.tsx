@@ -62,7 +62,9 @@ export function Gallery({
     const canvas = canvasRef.current;
     if (!host || !canvas) return undefined;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
+    if (!context) return;
+    const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 

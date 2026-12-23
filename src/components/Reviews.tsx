@@ -106,7 +106,7 @@ export function Reviews() {
     <section className="py-16 sm:py-20 px-4 bg-muted/30">
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-2">Community Reviews</h2>
+          <h2 className="text-2xl sm:text-4xl font-bold mb-2">Community Reviews</h2>
           <p className="text-muted-foreground">Hear from the families we serve — and share your own story.</p>
         </div>
 
@@ -160,13 +160,7 @@ export function Reviews() {
         {!isSupabaseConfigured ? (
           <Card className="border-amber-400/50 bg-amber-50/40 dark:bg-amber-950/20">
             <CardContent className="p-6 text-sm leading-relaxed">
-              <p className="font-semibold mb-2">Reviews backend not configured yet.</p>
-              <p className="text-muted-foreground">
-                Add <code className="bg-background/80 px-1 py-0.5 rounded">VITE_SUPABASE_URL</code> and{' '}
-                <code className="bg-background/80 px-1 py-0.5 rounded">VITE_SUPABASE_ANON_KEY</code> to a{' '}
-                <code className="bg-background/80 px-1 py-0.5 rounded">.env</code> file in the project root, then
-                restart the dev server. See <code>SUPABASE_SETUP.md</code>.
-              </p>
+              <p>Online reviews are currently unavailable. <Link to="/contact" className="underline">Contact us</Link> to share your story.</p>
             </CardContent>
           </Card>
         ) : (

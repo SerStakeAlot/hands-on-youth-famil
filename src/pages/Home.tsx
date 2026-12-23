@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Link } from 'react-router-dom'
 import { BookOpen, PuzzlePiece, ForkKnife, Users, ArrowSquareOut, PlayCircle } from '@phosphor-icons/react'
 import { IntroVideoDialog } from '@/components/IntroVideoDialog'
 import { Reviews } from '@/components/Reviews'
-import { Gallery } from './Gallery'
+import coats from '@/assets/winter/preview-8.webp'
+
+const Gallery = lazy(() => import('./Gallery').then(module => ({ default: module.Gallery })))
 
 // Auto-open the intro once per site visit, not every time the visitor navigates back to Home.
 let introShownThisVisit = false
@@ -21,16 +23,26 @@ const afterschoolHighlights = [
 
 export function Home() {
   const [introOpen, setIntroOpen] = useState(!introShownThisVisit)
+  const [showBackground, setShowBackground] = useState(false)
 
   useEffect(() => {
     introShownThisVisit = true
+    const media = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)')
+    const update = () => setShowBackground(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
   }, [])
 
   return (
     <section className="relative py-14 sm:py-20 px-4">
       <IntroVideoDialog open={introOpen} onOpenChange={setIntroOpen} />
       <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
-        <Gallery style={{ height: '100%', minHeight: '100%' }} opacity={0.35} />
+        {showBackground && (
+          <Suspense fallback={null}>
+            <Gallery style={{ height: '100%', minHeight: '100%' }} opacity={0.35} />
+          </Suspense>
+        )}
       </div>
       <div className="relative z-10 mx-auto max-w-5xl space-y-6 text-center">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight">
@@ -91,6 +103,13 @@ export function Home() {
             We use Brightwheel for all registration purposes.
           </p>
         </div>
+        <Link to="/gallery" className="flex items-center gap-5 rounded-3xl border bg-card p-4 text-left shadow-sm hover:border-primary">
+          <img src={coats} alt="" loading="lazy" className="w-24 sm:w-32 aspect-[3/4] rounded-2xl" />
+          <div>
+            <h2 className="text-xl sm:text-3xl font-bold">Winter Coat Drive</h2>
+            <span className="mt-2 block font-medium text-primary underline underline-offset-4">View all 10 photos</span>
+          </div>
+        </Link>
       </div>
       <div className="relative z-10">
         <Reviews />

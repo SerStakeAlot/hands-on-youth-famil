@@ -41,7 +41,8 @@ const letsTalkVideoFiles = import.meta.glob('../assets/programs/*.{mp4,MP4,webm,
   import: 'default',
 }) as Record<string, string>
 
-const letsTalkVideoUrl = Object.values(letsTalkVideoFiles)[0]
+const letsTalkVideoUrl = Object.entries(letsTalkVideoFiles).find(([path]) => /\.mp4$/i.test(path))?.[1]
+  ?? Object.values(letsTalkVideoFiles)[0]
 
 const letsTalkPhotoFiles = import.meta.glob('../assets/programs/*.{png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP,svg,SVG}', {
   eager: true,
@@ -101,7 +102,7 @@ function EventDateBadge({ event }: { event: EventCard }) {
 
   return (
     <div
-      className={`flex items-center justify-between sm:flex-col sm:items-center sm:justify-center rounded-xl p-3 min-w-[90px] text-center ${baseStyle} ${event.isCurrent ? 'ring-2 ring-amber-400 shadow-[0_0_15px_rgba(217,189,110,0.35)]' : ''}`}
+      className={`flex items-center justify-between sm:flex-col sm:items-center sm:justify-center rounded-xl p-3 min-w-[90px] text-center ${baseStyle}`}
     >
       <div className="text-base font-semibold">{event.month}</div>
       <div className="text-3xl font-bold leading-none">{event.day}</div>
@@ -187,7 +188,7 @@ export function Programs() {
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.8fr)] lg:items-center">
               <div className="space-y-6">
                 <div className="flex flex-wrap gap-3 items-center">
-                  <Badge variant="outline" className="uppercase tracking-[0.3em] text-xs px-4 py-1 rounded-full">
+                  <Badge variant="outline" className="uppercase tracking-widest sm:tracking-[0.3em] text-xs px-4 py-1 rounded-full whitespace-normal text-center max-w-full">
                     community-rooted dialog
                   </Badge>
                   <p className="text-sm text-muted-foreground">
@@ -197,7 +198,7 @@ export function Programs() {
                 <p className="text-base sm:text-lg leading-relaxed">
                   Join supportive conversations about mental health topics affecting youth and caregivers of all ages.
                 </p>
-                <div className="grid grid-cols-2 sm:auto-cols-fr sm:grid-flow-col gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 [&>span]:w-full [&>span]:whitespace-normal [&>span]:text-center">
                   <Badge variant="secondary" className="justify-center py-2">Mental Health</Badge>
                   <Badge variant="secondary" className="justify-center py-2">Family Support</Badge>
                   <Badge variant="secondary" className="justify-center py-2">Community</Badge>
@@ -209,7 +210,7 @@ export function Programs() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Register on Eventbrite
+                    Past event on Eventbrite
                   </a>
                 </Button>
               </div>
@@ -220,8 +221,8 @@ export function Programs() {
                       <video
                         src={letsTalkVideoUrl}
                         className="h-full w-full object-cover"
-                        autoPlay
-                        loop
+                        poster={letsTalkPhotoUrl}
+                        preload="metadata"
                         playsInline
                         controls
                       />
@@ -261,7 +262,7 @@ export function Programs() {
                 {eventCards.map((event) => (
                   <div
                     key={event.title}
-                    className={`flex flex-col sm:flex-row gap-4 p-4 rounded-2xl border bg-card/80 hover:bg-accent/5 transition-colors ${event.isCurrent ? 'border-amber-400 shadow-[0_15px_45px_rgba(217,189,110,0.25)]' : 'border-border'}`}
+                    className="flex flex-col sm:flex-row gap-4 p-4 rounded-2xl border border-border bg-card/80 hover:bg-accent/5 transition-colors"
                   >
                     <EventDateBadge event={event} />
                     <div className="flex-1 text-left">

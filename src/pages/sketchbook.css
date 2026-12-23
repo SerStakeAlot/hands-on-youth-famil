@@ -304,8 +304,8 @@
 .sbk .sb-wrap.intro.b2 .sb-full img, .sbk .sb-wrap.intro.b2 .sb-half-img { filter: url(#sbk-mblur-2); }
 .sbk .sb-wrap.intro .sb-caption { animation: none; }
 @media (max-width: 640px) {
-  .sbk .sb-wrap { width: 100vw; margin-inline: calc(50% - 50vw); }
-  .sbk .sb-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 70; padding: 12px 6px; }
+  .sbk .sb-wrap { width: calc(100% + 2rem); margin-inline: -1rem; }
+  .sbk .sb-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 70; padding: 12px 15px; }
   .sbk .sb-arrow.left { left: 2px; }
   .sbk .sb-arrow.right { right: 2px; }
   .sbk .sb-3d { max-width: none; }
@@ -313,5 +313,6 @@
 }
 /* no magnifier on touch devices */
 @media (max-width: 640px), (pointer: coarse) {
+  .sbk .tool { width: 44px; height: 44px; }
   .sbk .loupe, .sbk .zoomwrap, .sbk .tool-loupe, .sbk .tool-sep { display: none !important; }
 }

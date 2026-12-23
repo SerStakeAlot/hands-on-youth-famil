@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { WinterPhotos } from '@/components/WinterPhotos'
 import './sketchbook.css'
 
 const galleryFiles = import.meta.glob(
@@ -211,7 +212,7 @@ export function Sketchbook() {
           applyTurn(turn.t)
           if (k >= 1) {
             spring = null
-            s.done && s.done()
+            s.done?.()
           }
         } else {
           const x = turn.t - s.target
@@ -221,7 +222,7 @@ export function Sketchbook() {
             turn.t = s.target
             spring = null
             applyTurn(turn.t)
-            s.done && s.done()
+            s.done?.()
           } else applyTurn(turn.t)
         }
       }
@@ -402,7 +403,7 @@ export function Sketchbook() {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const t = e.target as HTMLElement | null
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
+      if (t && (t.closest('input, textarea, select, [role="dialog"]') || t.isContentEditable)) return
       e.preventDefault()
       hideHint()
       step(e.key === 'ArrowRight' ? 'next' : 'prev')
@@ -646,10 +647,12 @@ export function Sketchbook() {
   }, [])
 
   return (
-    <section className="py-16 sm:py-20 px-4">
+    <section className="py-8 sm:py-14 px-4">
       <div className="container mx-auto max-w-5xl">
+        <h1 className="mb-8 text-center text-3xl sm:text-4xl font-bold">Photo Gallery</h1>
+        <WinterPhotos />
         <div className="flex flex-col items-center text-center gap-3 mb-10">
-          <h2 className="text-3xl sm:text-4xl font-bold">Photo Gallery</h2>
+          <h2 className="text-2xl font-bold">Program Scrapbook</h2>
           <p className="text-muted-foreground max-w-2xl">
             Flip through moments from our programs — tutoring sessions, family engagement nights, and more.
           </p>

@@ -26,7 +26,7 @@ export function Contact() {
                 Email is the fastest way to reach our volunteer team. Share your question, collaboration idea, or
                 support need and we will follow up with next steps.
               </p>
-              <Button asChild className="w-full sm:w-auto bg-accent hover:bg-accent/90">
+              <Button asChild className="w-full sm:w-auto h-auto min-h-11 whitespace-normal [overflow-wrap:anywhere] bg-accent hover:bg-accent/90">
                 <a href="mailto:Handsonyouthcorp@gmail.com">Email Handsonyouthcorp@gmail.com</a>
               </Button>
             </div>
