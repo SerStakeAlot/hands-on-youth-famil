@@ -27,7 +27,7 @@ export function Home() {
 
   useEffect(() => {
     introShownThisVisit = true
-    const media = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)')
+    const media = matchMedia('(prefers-reduced-motion: no-preference)')
     const update = () => setShowBackground(media.matches)
     update()
     media.addEventListener('change', update)
